@@ -1,10 +1,8 @@
 const { validationResult } = require('express-validator');
 const prisma = require('../config/prisma');
 
-/**
- * GET /api/favourites
- * Get all favourites for the authenticated user
- */
+
+// GET /api/favourites
 const getFavourites = async (req, res) => {
   try {
     const favourites = await prisma.favourite.findMany({
@@ -26,10 +24,8 @@ const getFavourites = async (req, res) => {
   }
 };
 
-/**
- * POST /api/favourites
- * Add a property to favourites
- */
+
+// POST /api/favourites
 const addFavourite = async (req, res) => {
   try {
     // Check validation errors
@@ -103,10 +99,7 @@ const addFavourite = async (req, res) => {
   }
 };
 
-/**
- * DELETE /api/favourites/:id
- * Remove a property from favourites
- */
+// DELETE /api/favourites/:id
 const removeFavourite = async (req, res) => {
   try {
     const favouriteId = req.params.id;

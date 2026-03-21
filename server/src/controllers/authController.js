@@ -3,19 +3,15 @@ const bcrypt = require('bcryptjs');
 const { validationResult } = require('express-validator');
 const prisma = require('../config/prisma');
 
-/**
- * Generate JWT token
- */
+//Generate JWT token
 const generateToken = (userId) => {
   return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   });
 };
 
-/**
- * POST /api/auth/register
- * Register a new user
- */
+
+//POST /api/auth/register
 const register = async (req, res) => {
   try {
     // Check validation errors
@@ -83,10 +79,7 @@ const register = async (req, res) => {
   }
 };
 
-/**
- * POST /api/auth/login
- * Login a user
- */
+// POST /api/auth/login
 const login = async (req, res) => {
   try {
     // Check validation errors
@@ -149,10 +142,7 @@ const login = async (req, res) => {
   }
 };
 
-/**
- * GET /api/auth/me
- * Get current user profile
- */
+// GET /api/auth/me
 const getMe = async (req, res) => {
   try {
     res.status(200).json({

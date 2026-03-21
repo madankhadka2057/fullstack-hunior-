@@ -1,10 +1,8 @@
 const jwt = require('jsonwebtoken');
 const prisma = require('../config/prisma');
 
-/**
- * Protect routes – verifies JWT token and attaches user to request
- */
-const protect = async (req, res, next) => {
+//Protect routes – verifies JWT token and attaches user to request
+const protectedRoute = async (req, res, next) => {
   try {
     let token;
 
@@ -67,4 +65,4 @@ const protect = async (req, res, next) => {
   }
 };
 
-module.exports = { protect };
+module.exports = { protectedRoute };
