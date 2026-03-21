@@ -4,10 +4,20 @@ class PrismaService {
   constructor() {
     if (!PrismaService.instance) {
       this.prisma = new PrismaClient({
-        log: ['error', 'warn'],
+        log: [
+          { emit: 'event', level: 'query' },
+          { emit: 'stdout', level: 'error' },
+          { emit: 'stdout', level: 'warn' },
+          { emit: 'stdout', level: 'info' },
+        ]
       });
+      this.prisma.$on('query', (e) => {
+        console.log('Query: ' + e.query);
+        console.log('Params: ' + e.params);
+        console.log('Duration: ' + e.duration + 'ms');
 
-      PrismaService.instance = this;
+        PrismaService.instance = this;
+      });
     }
 
     return PrismaService.instance;

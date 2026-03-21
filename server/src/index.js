@@ -7,6 +7,9 @@ const propertyRoutes = require('./routes/propertyRoutes');
 
 const app = express();
 
+const globalErrorHandler = require('./middleware/errorMiddleware');
+const AppError = require('./utils/AppError');
+
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -26,21 +29,13 @@ app.get('/api/health', (req, res) => {
 });
 
 // 404 handler
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: `Route ${req.method} ${req.originalUrl} not found`,
-  });
+app.all('*', (req, res, next) => {
+  next(new AppError(`Route ${req.method} ${req.originalUrl} not found`, 404));
 });
 
 // Global error handler
-app.use((err, req, res, next) => {
-  console.error('Unhandled error:', err);
-  res.status(500).json({
-    success: false,
-    message: 'Internal server error',
-  });
-});
+app.use(globalErrorHandler);
+
 
 const PORT = process.env.PORT || 5000;
 

@@ -1,5 +1,7 @@
 const express = require('express');
 const { protectedRoute } = require('../middleware/auth');
+const catchAsync = require('../utils/catchAsync');
+const AppError = require('../utils/AppError');
 
 const router = express.Router();
 
@@ -103,30 +105,28 @@ const properties = [
   },
 ];
 
-// GET /api/properties – public listing, but requires auth
-router.get('/', protectedRoute, (req, res) => {
+// GET /api/properties – public listing
+router.get('/', protectedRoute, catchAsync(async (req, res) => {
   res.status(200).json({
     success: true,
     count: properties.length,
     data: properties,
   });
-});
+}));
 
 // GET /api/properties/:id
-router.get('/:id', protectedRoute, (req, res) => {
+router.get('/:id', protectedRoute, catchAsync(async (req, res, next) => {
   const property = properties.find((p) => p.id === req.params.id);
 
   if (!property) {
-    return res.status(404).json({
-      success: false,
-      message: 'Property not found',
-    });
+    return next(new AppError('Property not found', 404));
   }
 
   res.status(200).json({
     success: true,
     data: property,
   });
-});
+}));
 
 module.exports = router;
+

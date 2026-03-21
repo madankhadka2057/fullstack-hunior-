@@ -6,16 +6,16 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id         String      @id @default(uuid())
-  name       String      @db.VarChar(50)
-  email      String      @unique @db.VarChar(255)
-  password   String      @db.VarChar(255)
-  role       String      @default("buyer") @db.VarChar(20)
+  id         String      @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  email      String      @unique
+  password   String
+  role       String      @default("buyer")
   createdAt  DateTime    @default(now()) @map("created_at")
   updatedAt  DateTime    @updatedAt @map("updated_at")
   favourites Favourite[]
@@ -24,13 +24,13 @@ model User {
 }
 
 model Favourite {
-  id               String   @id @default(uuid())
-  userId           String   @map("user_id")
-  propertyId       String   @map("property_id") @db.VarChar(100)
-  propertyTitle    String   @map("property_title") @db.VarChar(255)
-  propertyType     String   @default("apartment") @map("property_type") @db.VarChar(50)
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId           String   @map("user_id") @db.ObjectId
+  propertyId       String   @map("property_id")
+  propertyTitle    String   @map("property_title")
+  propertyType     String   @default("apartment") @map("property_type")
   propertyPrice    Float    @map("property_price")
-  propertyLocation String   @map("property_location") @db.VarChar(255)
+  propertyLocation String   @map("property_location")
   propertyImage    String   @default("") @map("property_image")
   bedrooms         Int      @default(0)
   bathrooms        Int      @default(0)
