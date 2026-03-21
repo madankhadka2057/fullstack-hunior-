@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String      @id @default(uuid())
+  name       String      @db.VarChar(50)
+  email      String      @unique @db.VarChar(255)
+  password   String      @db.VarChar(255)
+  role       String      @default("buyer") @db.VarChar(20)
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @updatedAt @map("updated_at")
+  favourites Favourite[]
+
+  @@map("users")
+}
+
+model Favourite {
+  id               String   @id @default(uuid())
+  userId           String   @map("user_id")
+  propertyId       String   @map("property_id") @db.VarChar(100)
+  propertyTitle    String   @map("property_title") @db.VarChar(255)
+  propertyType     String   @default("apartment") @map("property_type") @db.VarChar(50)
+  propertyPrice    Float    @map("property_price")
+  propertyLocation String   @map("property_location") @db.VarChar(255)
+  propertyImage    String   @default("") @map("property_image")
+  bedrooms         Int      @default(0)
+  bathrooms        Int      @default(0)
+  area             Int      @default(0)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@index([userId])
+  @@map("favourites")
+}
