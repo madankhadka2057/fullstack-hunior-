@@ -1,7 +1,23 @@
 const { PrismaClient } = require('@prisma/client');
 
-const prisma = new PrismaClient({
-  log: ['error', 'warn'],
-});
+class PrismaService {
+  constructor() {
+    if (!PrismaService.instance) {
+      this.prisma = new PrismaClient({
+        log: ['error', 'warn'],
+      });
 
-module.exports = prisma;
+      PrismaService.instance = this;
+    }
+
+    return PrismaService.instance;
+  }
+
+  getClient() {
+    return this.prisma;
+  }
+}
+
+
+const prismaService = new PrismaService();
+module.exports = prismaService.getClient();

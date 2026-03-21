@@ -5,12 +5,12 @@ const {
   addFavourite,
   removeFavourite,
 } = require('../controllers/favouriteController');
-const { protect } = require('../middleware/auth');
+const { protectedRoute } = require('../middleware/auth');
 
 const router = express.Router();
 
 // All favourite routes are protected
-router.use(protect);
+router.use(protectedRoute);
 
 // GET /api/favourites
 router.get('/', getFavourites);

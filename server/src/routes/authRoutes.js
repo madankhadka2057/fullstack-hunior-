@@ -1,11 +1,12 @@
 const express = require('express');
 const { body } = require('express-validator');
 const { register, login, getMe } = require('../controllers/authController');
-const { protect } = require('../middleware/auth');
+const { protectedRoute } = require('../middleware/auth');
 
 const router = express.Router();
 
 // POST /api/auth/register
+// I have use the Validation Direct in the route to make it clean and not Advance 
 router.post(
   '/register',
   [
@@ -48,6 +49,6 @@ router.post(
 );
 
 // GET /api/auth/me  (protected)
-router.get('/me', protect, getMe);
+router.get('/me', protectedRoute, getMe);
 
 module.exports = router;

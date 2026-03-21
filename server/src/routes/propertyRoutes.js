@@ -1,5 +1,5 @@
 const express = require('express');
-const { protect } = require('../middleware/auth');
+const { protectedRoute } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -104,7 +104,7 @@ const properties = [
 ];
 
 // GET /api/properties – public listing, but requires auth
-router.get('/', protect, (req, res) => {
+router.get('/', protectedRoute, (req, res) => {
   res.status(200).json({
     success: true,
     count: properties.length,
@@ -113,7 +113,7 @@ router.get('/', protect, (req, res) => {
 });
 
 // GET /api/properties/:id
-router.get('/:id', protect, (req, res) => {
+router.get('/:id', protectedRoute, (req, res) => {
   const property = properties.find((p) => p.id === req.params.id);
 
   if (!property) {
