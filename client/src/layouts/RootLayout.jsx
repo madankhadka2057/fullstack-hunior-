@@ -60,8 +60,8 @@ const RootLayout = () => {
       {isAuthenticated && (
         <nav className="sidebar" id="main-sidebar">
           <div className="sidebar-brand">
-            <div className="brand-icon">
-              <HiOutlineBuildingOffice2 />
+            <div className="brand-icon ">
+              <img src="/buyer.jpg" width={"100%"} height={"100%"} alt="buyerhub" />
             </div>
             <div className="brand-text">
               <h1>BuyerHub</h1>
