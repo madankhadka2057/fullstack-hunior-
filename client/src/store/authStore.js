@@ -18,12 +18,14 @@ const useAuthStore = create((set, get) => ({
     localStorage.setItem('user', JSON.stringify(userData));
     localStorage.setItem('token', tokenValue);
     set({ user: userData, token: tokenValue });
+    window.location.reload();
   },
 
   logout: () => {
     localStorage.removeItem('user');
     localStorage.removeItem('token');
     set({ user: null, token: null });
+    window.location.reload();
   },
 
   verifyAuth: async () => {
